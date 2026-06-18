@@ -1,0 +1,14 @@
+{
+  "name": "ota-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "npm run zip && aws lambda update-function-code --function-name ota-update --zip-file fileb://deploy.zip",
+    "zip": "zip -r deploy.zip index.js src/ node_modules/",
+    "local": "node local-server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@aws-sdk/s3-request-presigner": "^3.600.0"
+  }
+}
